@@ -1,0 +1,37 @@
+<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CB. Galerie foto</title><link rel="stylesheet" href="style.css">
+<style>
+body{padding:30px 0 120px}.editor{max-width:920px;margin:auto;width:90%}.editor h2{margin:26px 0 12px}.editor p{max-width:710px}.editor h3{margin:25px 0 10px}.entry{display:flex;align-items:center;border-top:1px solid var(--line);padding:10px 0;flex-wrap:wrap}.entry img{width:84px;height:60px;object-fit:contain;background:var(--paper);margin-right:15px;border-radius:6px}.entry strong{flex:1;min-width:170px}.entry button,.entry label{padding:8px;cursor:pointer;font-size:14px}.entry button{color:var(--accent)}.entry label{position:relative;overflow:hidden;text-decoration:underline}.entry input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}.entry label:focus-within{outline:2px solid orange}footer{position:fixed;bottom:0;background:#1b1c20;color:white;padding:13px;width:100%;z-index:4}footer .editor{display:flex;align-items:center;justify-content:space-between;font-size:14px}footer button{padding:10px;background:#ff884b;color:#191919;font-weight:bold;border-radius:6px}footer button:disabled{opacity:.6}
+</style>
+<body><main class="editor"><a href="index.html" class="mark">CB<span>.</span></a>
+<h2>Fotografiile portofoliului</h2>
+<p>Alege imaginile, descarcă <b>photos.js</b> și înlocuiește fișierul cu același nume din folderul site-ului. Redeschide index.html pentru verificare. Editorul citește fotografiile existente din photos.js la fiecare pornire.</p>
+<p style="margin-top:14px">Pozele sunt redimensionate local la maximum 1600 px și salvate ca JPEG. Schimbările rămân în această fereastră până la descărcare. Pentru GitHub, publică noul photos.js. Verifică dacă poți publica fotografiile și acoperă datele personale din diplome.</p>
+<h3>Premii și competiții</h3><div id="a"></div><h3>Proiecte</h3><div id="p"></div></main>
+<footer><div class="editor"><span role="status" id="state"></span><button id="save">Descarcă photos.js ↓</button></div></footer>
+<script src="photos.js"></script><script src="content.js"></script><script>
+const data={...window.portfolioPhotos}, state=document.getElementById("state"),save=document.getElementById("save");let pending=0;
+function refresh(){save.disabled=pending>0;state.textContent=pending?"Pregătesc imaginile…":Object.keys(data).length+" / 15 fotografii"}
+function row(target,key,label,backup){
+ const r=document.createElement("div");r.className="entry";r.innerHTML='<img alt=""><strong></strong><label>Alege poza<input type="file" accept="image/jpeg,image/png,image/webp"></label><button>Revino la original</button>';
+ r.querySelector('strong').textContent=label;const img=r.querySelector('img'),input=r.querySelector('input'),reset=r.querySelector('button');
+ function update(){reset.hidden=!data[key];img.hidden=!(data[key]||backup);if(!img.hidden)img.src=data[key]||backup;else img.removeAttribute('src');refresh()}
+ reset.onclick=()=>{delete data[key];update()};
+ input.onchange=async()=>{
+  const file=input.files[0];if(!file)return;
+  pending++;reset.disabled=input.disabled=true;refresh();let url;
+  try{
+   const source=new Image();url=URL.createObjectURL(file);source.src=url;await source.decode();
+   const c=document.createElement('canvas'),s=Math.min(1,1600/Math.max(source.naturalWidth,source.naturalHeight));
+   c.width=Math.round(s*source.naturalWidth);c.height=Math.round(s*source.naturalHeight);
+   const ctx=c.getContext('2d');ctx.fillStyle='#f6f5f0';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(source,0,0,c.width,c.height);
+   data[key]=c.toDataURL('image/jpeg',.87);
+  }catch{alert("Nu am putut deschide poza. Încearcă un fișier JPEG, PNG sau WebP.")}
+  finally{if(url)URL.revokeObjectURL(url);input.value='';pending--;input.disabled=reset.disabled=false;update()}
+ };
+ update();document.getElementById(target).append(r)
+}
+honours.forEach(([key])=>row('a','award'+key,SITE.awards[key][1]));
+SITE.projects.forEach(p=>row('p',p.id,p.name,p.image||covers[p.id]));
+save.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['window.portfolioPhotos = '+JSON.stringify(data)+';\n'],{type:'text/javascript'}));a.download='photos.js';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)};
+</script></body></html>

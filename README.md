@@ -17,12 +17,12 @@ See [GitHub's official quickstart](https://docs.github.com/en/pages/quickstart).
 ## Update the portfolio
 - `content.js` contains translated strings and structured project data. Use `L("English", "Deutsch", "Română")` for translations.
 - To add a personal portrait, upload `assets/portrait.jpg` and set `portrait: "assets/portrait.jpg"` near the top of `content.js`.
-- For a photo, add the actual image to `assets/` and add an `image: "assets/my-project.jpg"` field to the corresponding project object. It will replace its typographic cover and appear in the detail dialog.
-- For a CAD file, export a GLB, put it in `assets/`, and add `model: "assets/project.glb"` to the project object. A model download link will appear; an interactive 3D viewer can be added later. No CAD files or personal images were supplied with this version.
+- Open editor.html locally to choose photos, then download photos.js. Replace the old photos.js in the same folder and refresh index.html. Publish the new photos.js to GitHub. Images are stored in that file and will be public. Project and award photos are independent. The rover photos also appear in the hero. Click an award photo in the dialog to enlarge it. The editor is optional and may stay off GitHub.
+- For a CAD file, export a GLB, put it in `assets/`, and add `model: "assets/project.glb"` to the project object. A model download link will appear; an interactive 3D viewer can be added later. The seven concept renders were made specifically for this page. No original CAD models were supplied.
 - Update the PDF by replacing `assets/Cezar-Alexandru_Badita_CV.pdf`.
 - Edit `index.html` for fixed contact links and layout, `style.css` for visual styling, and `app.js` for interaction behaviour.
 - Commit each change to `main`; Pages redeploys automatically.
 
 ## Before publishing
 The site and downloadable CV contain your personal email, name, school and links. Review these for public release. The repository and PDF will be publicly accessible.
-The German DSD II overall result is still marked pending. Verify certificate names and award wording against the original documents before using this as an official application portfolio. The site does not include stock project photographs or substitute fake CAD models.
+The German DSD II overall result is still marked pending. Verify certificate names and award wording against the original documents before using this as an official application portfolio. Review the conceptual rover illustrations before release.

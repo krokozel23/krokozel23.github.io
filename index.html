@@ -1,58 +1,46 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Cezar-Alexandru Bădiță — engineering, robotics, technology education and project development.">
 <meta name="theme-color" content="#131816">
 <title>Cezar Bădiță — Engineering portfolio</title>
 <link rel="stylesheet" href="style.css">
-<script src="content.js" defer></script><script src="app.js" defer></script>
-</head>
+<script src="photos.js" defer></script><script src="content.js" defer></script><script src="app.js" defer></script>
+<meta name="color-scheme" content="light dark"></head>
 <body>
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
 <header class="topbar"><div class="shell topinner">
-<a href="#home" class="brand" aria-label="Home"><span class="mark">CB<span>.</span></span><span class="brand-text">Cezar Bădiță</span></a>
-<nav aria-label="Main navigation"><a href="#work" data-i="work">Work</a><a href="#journey" data-i="journey">Journey</a><a href="#about" data-i="about">About</a></nav>
+<a href="#home" class="brand" aria-label="Home"><span class="mark">CB<span>.</span></span></a>
+<nav aria-label="Main navigation"><a href="#recognition" data-i="prizes"></a><a href="#work" data-i="work">Work</a><a href="#journey" data-i="journey">Journey</a><a href="#about" data-i="about">About</a><a href="#contact" data-i="contact"></a></nav>
 <div class="controls"><div class="lang" aria-label="Language"><button data-lang="en" aria-pressed="true" lang="en">EN</button><button data-lang="de" aria-pressed="false" lang="de">DE</button><button data-lang="ro" aria-pressed="false" lang="ro">RO</button></div><button id="theme" class="theme" aria-label="Switch theme" title="Switch theme">☀</button></div>
 </div></header>
 <main id="main">
-<section class="hero shell" id="home">
-<div class="hero-copy"><p class="location"><span class="signal"></span><span data-i="location">Bucharest, Romania</span></p>
-<h1>Cezar-Alexandru<br><span>Bădiță.</span></h1>
-<p class="hero-role" data-i="role">Aspiring mechatronics engineer.</p>
-<p class="lead" data-i="intro">I build things at the intersection of mechanics, electronics and software — and share what I learn along the way.</p>
-<div class="actions"><a href="#work" class="btn primary" data-i="explore">Explore my work</a><a href="assets/Cezar-Alexandru_Badita_CV.pdf" class="btn secondary" download><span data-i="cv">Download CV</span><span aria-hidden="true">↓</span></a></div>
+<section class="shell hero" id="home"><div class="identity">
+<div class="location"><i></i><span data-i="location"></span></div>
+<h1>Cezar<span>-</span>Alexandru<br>Bădiță<span>.</span></h1>
+<p class="intro" data-i="intro2"></p>
+<div class="actions"><a class="btn primary" href="#work"><span data-i="explore"></span> ↘</a><a href="assets/Cezar-Alexandru_Badita_CV.pdf" class="btn secondary" download="Cezar-Alexandru_Badita_CV.pdf"><span data-i="cv"></span> ↓</a></div>
 </div>
-<aside class="system-panel" aria-label="Engineering areas">
-<div class="panel-top"><span data-i="approach">My approach</span></div>
-<div class="diagram">
-<div class="grid-bg"></div>
-<div class="core"><span>MECH<br>+<br>TECH</span></div>
-<div class="node n1"><span class="node-code">CAD</span><span data-i="design">Design</span></div>
-<div class="node n2"><span class="node-code">HW</span><span data-i="build">Build</span></div>
-<div class="node n3"><span class="node-code">SW</span><span data-i="control">Control</span></div>
-<div class="node n4"><span class="node-code">STEM</span><span data-i="share">Share</span></div>
-<i class="line l1"></i><i class="line l2"></i><i class="line l3"></i><i class="line l4"></i>
-</div>
-<div class="panel-bottom"><span data-i="panelText">From concept to prototype.</span><span aria-hidden="true">↗</span></div>
-</aside>
-</section>
-<div class="shell metrics" id="metrics"></div>
+<figure id="viewer"><div class="model"><div class="ring"></div><img id="machine" src="assets/mk1.png" alt=""><span class="cross">+</span><span class="cross end">+</span></div>
+<figcaption><div><button id="modelLink"></button><small id="type"></small></div><div class="switch"><button data-model="1">MK1</button><button data-model="2">MK2</button></div></figcaption></figure></section>
+<section id="recognition"><div class="shell"><div class="titleline"><h2 data-i="prizes"></h2><button id="more" aria-controls="awards" aria-expanded="false"></button></div><div id="podium"></div><div id="awards" hidden></div></div></section>
+<section class="shell languages"><h2 data-i="languages"></h2><div id="levels"></div></section>
 <section class="section shell" id="work">
-<div class="section-head"><div><p class="eyebrow" data-i="selected">Selected work</p><h2 data-i="projects">Projects.</h2></div><p data-i="workIntro">A collection of prototypes, collaborative projects and experiments. Each includes my contribution and its current status.</p></div>
+<div class="section-head"><div><h2 data-i="projects">Projects.</h2></div><p data-i="workIntro">A collection of prototypes, collaborative projects and experiments. Each includes my contribution and its current status.</p></div>
 <div id="filters" class="filters" aria-label="Project filters"></div>
 <div id="projects" class="project-grid"></div>
 </section>
 <section class="section shell" id="journey">
-<div class="section-head"><div><p class="eyebrow" data-i="experience">Experience & recognition</p><h2 data-i="journeyTitle">The journey.</h2></div><p data-i="journeyIntro">From the first rover prototype to international competitions and teaching technology.</p></div>
-<div class="journey-grid"><div><h3 data-i="milestones">Milestones</h3><div id="timeline" class="timeline"></div></div><div><h3 data-i="awards">Awards & competitions</h3><div id="awards" class="award-list"></div></div></div>
+<div class="section-head"><div><h2 data-i="journeyTitle">The journey.</h2></div><p data-i="journeyIntro">From the first rover prototype to international competitions and teaching technology.</p></div>
+<div id="timeline" class="journey"></div>
 </section>
 <section class="section shell" id="about">
-<div class="section-head"><div><p class="eyebrow" data-i="people">Beyond the workshop</p><h2 data-i="aboutTitle">About me.</h2></div><p data-i="aboutIntro">Engineering is only part of the picture.</p></div>
-<div class="about-grid"><article class="about-story"><div id="portrait"></div><h3 data-i="storyTitle">Curiosity, hands-on.</h3><p data-i="story1"></p><p data-i="story2"></p><div id="interests" class="interests"></div></article><div class="about-stack"><article><h3 data-i="education">Education</h3><p class="strong" data-i="school"></p><p data-i="schoolDetail"></p><p data-i="schoolCert"></p></article><article><h3 data-i="skills">Toolbox</h3><div id="skills" class="skill-groups"></div></article></div></div>
-<div class="community"><h3 data-i="outreach">Technology education & community</h3><div id="community" class="community-grid"></div></div>
+<div class="section-head"><div><h2 data-i="aboutTitle">About me.</h2></div><p data-i="aboutIntro">Engineering is only part of the picture.</p></div>
+<div class="about-grid"><article class="about-story"><div id="portrait"></div><h3 data-i="storyTitle">Curiosity, hands-on.</h3><p data-i="story1"></p><p data-i="story2"></p><div id="interests" class="interests"></div></article><div class="about-stack"><article class="academy"><div class="crest" aria-hidden="true">TV</div><h3 data-i="education">Education</h3><p class="strong" data-i="school"></p><p data-i="schoolDetail"></p><div class="certificates"><b>IC3 Digital Literacy</b><b>ECDL AI</b></div></article><article><h3 data-i="skills">Toolbox</h3><div id="skills" class="skill-groups"></div></article></div></div>
+<div class="community" id="community"><h3 data-i="outreach">Technology education & community</h3><div id="communityCards" class="community-grid"></div></div>
 </section>
-<section class="section shell" id="contact"><div class="contact-panel"><div><p class="eyebrow" data-i="contact">Contact</p><h2 data-i="contactTitle">Let's build something.</h2><p data-i="contactText">Open to opportunities to learn, collaborate and develop engineering projects.</p></div><div class="contact-actions"><a class="btn primary" href="mailto:krokozel23@gmail.com" data-i="email">Email me</a><a href="https://github.com/krokozel23" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/cezar-bădiță-2b0a73247" target="_blank" rel="noopener">LinkedIn ↗</a></div></div>
+<section class="section shell" id="contact"><div class="contact-panel"><div><h2 data-i="contactTitle">Let's build something.</h2><p data-i="contactText">Open to opportunities to learn, collaborate and develop engineering projects.</p></div><div class="contact-actions"><a class="btn primary" href="mailto:krokozel23@gmail.com" data-i="email">Email me</a><a href="https://github.com/krokozel23" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/cezar-bădiță-2b0a73247" target="_blank" rel="noopener">LinkedIn ↗</a></div></div>
 <div class="links"><h3 data-i="links">Project links & media</h3><a href="https://www.instagram.com/tbd.robotics/" target="_blank" rel="noopener">TBD Robotics ↗</a><a href="https://youtu.be/S5qzgPBhhx0" target="_blank" rel="noopener">RoboFest ↗</a><a href="https://www.facebook.com/share/v/1AXNoAsawm/" target="_blank" rel="noopener">Euronews ↗</a><a href="https://www.samsung.com/ro/solvefortomorrow/2025/vianu-cybersecurity-club/" target="_blank" rel="noopener">Samsung Solve for Tomorrow ↗</a><a href="https://lab.vianuhack.club/" target="_blank" rel="noopener">CyberLab ↗</a></div></section>
 </main>
 <footer class="shell footer"><span>© <span id="year">2026</span> Cezar-Alexandru Bădiță</span><a href="#home" data-i="back">Back to top ↑</a></footer>
